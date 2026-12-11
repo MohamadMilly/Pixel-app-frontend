@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Book feature components > renders NotFoundBook matching snapshot 1`] = `
+<section
+  class="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-5 py-12 text-center"
+>
+  <h1
+    class="font-bold tracking-tight text-foreground text-2xl"
+  >
+    لم يتم العثور على الكتاب
+  </h1>
+  <p
+    class="text-base leading-7 text-muted mt-3"
+  >
+    قد يكون الكتاب غير متاح أو أن الرابط غير صحيح.
+  </p>
+  <a
+    class="mt-6 inline-flex min-h-10 items-center rounded-lg bg-accent px-4 py-2 font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+    data-discover="true"
+    href="/bookslist"
+  >
+    تصفح قائمة الكتب
+  </a>
+</section>
+`;

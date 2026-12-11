@@ -1,0 +1,84 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`UI Primitives > renders Badge variants accurately 1`] = `
+<span
+  class="inline-flex w-fit border items-center rounded-full px-3 py-1 text-sm font-medium bg-success-surface text-success border-success"
+>
+  نشط
+</span>
+`;
+
+exports[`UI Primitives > renders Button variants and handles clicks 1`] = `
+<button
+  class="inline-flex cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition-[background-color,transform,opacity,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-danger text-on-accent shadow-xs hover:bg-danger-hover active:scale-[0.99]"
+  type="button"
+>
+  حذف
+</button>
+`;
+
+exports[`UI Primitives > renders Heading and Text components 1`] = `
+<div>
+  <h2
+    class="font-bold tracking-tight text-foreground text-[clamp(1.25rem,1.9vw,1.65rem)] leading-snug"
+  >
+    عنوان
+  </h2>
+  <p
+    class="text-base leading-7 text-muted"
+  >
+    نص وصفي
+  </p>
+</div>
+`;
+
+exports[`UI Primitives > renders Spinner with accessible status 1`] = `
+<div
+  class="flex gap-1 justify-center items-center"
+  role="status"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-loader animate-spin text-accent"
+    fill="none"
+    height="24"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 2v4"
+    />
+    <path
+      d="m16.2 7.8 2.9-2.9"
+    />
+    <path
+      d="M18 12h4"
+    />
+    <path
+      d="m16.2 16.2 2.9 2.9"
+    />
+    <path
+      d="M12 18v4"
+    />
+    <path
+      d="m4.9 19.1 2.9-2.9"
+    />
+    <path
+      d="M2 12h4"
+    />
+    <path
+      d="m4.9 4.9 2.9 2.9"
+    />
+  </svg>
+  <p
+    class="text-base leading-7 text-muted"
+  >
+    جار التحميل
+  </p>
+</div>
+`;
