@@ -39,6 +39,10 @@ describe("Sidebar", () => {
       expect(screen.getByText("قائمة الكتب")).toBeInTheDocument();
     });
     expect(screen.getByText("تسجيل الدخول")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "عن فريق بكسل" })).toHaveAttribute(
+      "href",
+      "/landing",
+    );
   });
 
   it("toggles mobile drawer open and closed via mobile menu button", async () => {

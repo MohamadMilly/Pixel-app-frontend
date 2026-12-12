@@ -22,7 +22,7 @@ import {
 } from "./routes/auth/UserSignupPage";
 
 // Public & Shared
-import { AboutPage } from "./routes/public/AboutPage";
+import { LandingPage } from "./routes/landing/LandingPage";
 import {
   BookDetailsPage,
   bookDetailsAction,
@@ -252,7 +252,7 @@ const routes: RouteObject[] = [
           },
         ],
       },
-      { path: "about", element: <AboutPage /> },
+      { path: "landing", element: <LandingPage /> },
       { path: "privacy", element: <PrivacyPolicyPage /> },
       {
         path: "profile",

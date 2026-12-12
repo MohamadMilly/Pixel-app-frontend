@@ -29,6 +29,7 @@ import {
   clearTokens,
   REFRESH_TOKEN_KEY,
 } from "../../api/authSession";
+import pixelLogo from "../../assets/pixel-logo.png";
 import { authApi } from "../../api/modules/auth/authApi";
 import { cn } from "../../lib/cn";
 import { disconnectSocket } from "../../lib/socket";
@@ -108,7 +109,7 @@ const getRoleNavItems = (
   return [
     { to: "/bookslist", label: "قائمة الكتب", icon: BookOpenText },
     { to: "/auth/login/user", label: "تسجيل الدخول", icon: LogIn },
-    { to: "/about", label: "حول المنصة", icon: Info },
+    { to: "/landing", label: "عن فريق بكسل", icon: Info },
     { to: "/privacy", label: "الخصوصية والشروط", icon: ShieldCheck },
   ];
 };
@@ -183,9 +184,15 @@ export const Sidebar = memo(function Sidebar({
 
           <Link
             to="/bookslist"
-            className="text-lg font-bold tracking-tight text-accent"
+            className="flex items-center gap-2 text-lg font-bold tracking-tight text-accent"
           >
-            بكسل · Pixel
+            <img
+              src={pixelLogo}
+              alt=""
+              aria-hidden="true"
+              className="size-7 rounded-lg border border-slate-200/90 bg-white p-0.5 object-contain shadow-xs"
+            />
+            <span>بكسل · Pixel</span>
           </Link>
         </div>
 
@@ -238,8 +245,12 @@ export const Sidebar = memo(function Sidebar({
             onClick={closeMobile}
             className="flex items-center gap-2.5"
           >
-            <span className="flex size-9 items-center justify-center rounded-xl bg-accent text-sm font-bold text-on-accent shadow-xs">
-              P
+            <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white p-1 shadow-[0_3px_10px_rgba(30,30,30,0.08)]">
+              <img
+                src={pixelLogo}
+                alt="شعار منصة بكسل"
+                className="size-full object-contain"
+              />
             </span>
             <div>
               <p className="text-base font-bold leading-none text-foreground">
@@ -316,12 +327,12 @@ export const Sidebar = memo(function Sidebar({
           {account && (
             <div className="flex flex-wrap gap-1">
               <AppNavLink
-                to="/about"
+                to="/landing"
                 onClick={closeMobile}
                 className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-2 py-1.5 text-xs"
               >
                 <Info size={14} aria-hidden="true" />
-                <span>حول</span>
+                <span>عن الفريق</span>
               </AppNavLink>
               <AppNavLink
                 to="/privacy"
