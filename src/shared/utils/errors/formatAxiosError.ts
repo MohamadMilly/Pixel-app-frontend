@@ -4,7 +4,7 @@ import type { UnifiedError } from "../../types/error.types";
 export function formatAxiosError(error: unknown): UnifiedError {
   const fallback = "حدث خطأ غير متوقع.";
 
-  if (!error) {
+  if (!error) { 
     return { message: fallback };
   }
 

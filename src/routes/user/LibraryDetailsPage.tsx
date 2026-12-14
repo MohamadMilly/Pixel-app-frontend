@@ -117,7 +117,7 @@ export function LibraryDetailsPage() {
       </header>
 
       <div className="space-y-8">
-        <dl className="grid gap-4 rounded-2xl border border-secondary bg-background p-5 sm:grid-cols-2">
+        <dl className="grid gap-4 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:grid-cols-2 sm:p-5">
           <div>
             <dt className="text-sm text-muted">سعر طباعة الصفحة</dt>
             <dd className="mt-1 text-xl font-bold text-accent">

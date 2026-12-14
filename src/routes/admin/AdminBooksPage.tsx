@@ -105,7 +105,7 @@ export function AdminBooksPage() {
 
       <Form
         method="get"
-        className="mb-6 flex flex-wrap gap-3 rounded-2xl border border-secondary bg-surface-disabled p-4"
+        className="mb-6 flex flex-wrap gap-3 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:p-4"
       >
         <Input
           name="search"
@@ -136,7 +136,7 @@ export function AdminBooksPage() {
             {books.map((book) => (
               <div key={book.id} className="flex flex-col gap-2">
                 <BookCard book={book} />
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-secondary bg-surface-disabled px-3 py-2">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-secondary px-3 py-2">
                   <TextLink
                     to={`/admin/books/${book.id}/edit`}
                     className="px-1 text-sm"
@@ -166,7 +166,7 @@ export function AdminBooksPage() {
           </div>
         </>
       ) : (
-        <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-12 text-center text-muted">
+        <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-12 text-center text-muted">
           لا توجد كتب مسجلة.
         </Text>
       )}

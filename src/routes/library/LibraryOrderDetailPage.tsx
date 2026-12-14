@@ -112,7 +112,7 @@ export function LibraryOrderDetailPage() {
         </div>
       )}
 
-      <section className="space-y-6 rounded-2xl border border-secondary bg-background p-6 shadow-sm">
+      <section className="space-y-5 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:space-y-6 sm:p-6">
         <div className="space-y-2">
           <Heading level={2}>{order.book.title}</Heading>
           <Text>معرّف المرسل: #{order.senderId}</Text>
@@ -121,7 +121,7 @@ export function LibraryOrderDetailPage() {
         <OrderMeta order={order} />
 
         {signedFileUrl && (
-          <div className="rounded-xl border border-secondary bg-surface-disabled p-4">
+          <div className="rounded-xl border border-slate-200/90 bg-background p-3.5 sm:p-4">
             <a
               href={signedFileUrl}
               target="_blank"

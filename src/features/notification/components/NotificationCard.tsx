@@ -60,15 +60,15 @@ export const NotificationCard = memo(function NotificationCard({
   return (
     <li
       ref={cardRef}
-      className={`rounded-2xl border p-4 transition-colors sm:p-5 ${
+      className={`rounded-2xl border p-3.5 shadow-xs transition-colors sm:p-5 ${
         isRead
-          ? "border-secondary/60 bg-background"
-          : "border-accent/50 bg-secondary/20"
+          ? "border-slate-200/90 bg-secondary"
+          : "border-accent/40 bg-neutral-surface"
       }`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary/70 text-accent">
+          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-slate-200/80 bg-background text-accent">
             <Bell size={18} aria-hidden="true" />
           </span>
           <div className="space-y-1">

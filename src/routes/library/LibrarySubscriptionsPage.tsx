@@ -176,7 +176,7 @@ export function LibrarySubscriptionsPage() {
           </div>
         </>
       ) : (
-        <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-12 text-center text-muted">
+        <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-12 text-center text-muted">
           لا توجد اشتراكات مسجلة.
         </Text>
       )}

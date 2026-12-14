@@ -40,7 +40,7 @@ export const AccountRow = memo(function AccountRow({
 
   return (
     <article
-      className="flex flex-col gap-4 rounded-2xl border border-secondary bg-background p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-4 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-5"
       dir="rtl"
     >
       <div className="space-y-1.5">

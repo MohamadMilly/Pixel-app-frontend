@@ -18,7 +18,7 @@ export function PrivacyPolicyPage() {
         </Text>
       </header>
 
-      <div className="space-y-8 rounded-2xl border border-secondary bg-background p-6 shadow-sm sm:p-8">
+      <div className="space-y-6 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-sm sm:space-y-8 sm:p-8">
         <section className="space-y-3">
           <Heading level={2}>شروط الاستخدام — اشتراكات المكتبات</Heading>
           <Text>
@@ -59,7 +59,7 @@ export function PrivacyPolicyPage() {
           </ul>
         </section>
 
-        <section className="space-y-3 border-t border-secondary pt-6">
+        <section className="space-y-3 border-t border-slate-200/80 pt-6">
           <Heading level={2}>سياسة الخصوصية</Heading>
           <ul className="list-disc space-y-2 pr-6 text-muted" dir="rtl">
             <li>

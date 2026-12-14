@@ -121,7 +121,7 @@ export function PlaceOrderPage() {
                 selectedLibraryId={selectedLibraryId}
                 handleSelect={handleSelect}
               />
-              <div className="flex flex-col gap-3 border-t border-secondary pt-5 sm:flex-row">
+              <div className="flex flex-col gap-3 border-t border-slate-200/80 pt-5 sm:flex-row">
                 <Button
                   disabled={selectedLibraryId === null}
                   type="submit"
@@ -131,7 +131,7 @@ export function PlaceOrderPage() {
                 </Button>
                 <Button
                   type="button"
-                  className="w-full border border-secondary bg-background text-foreground hover:bg-secondary/50 sm:w-auto"
+                  className="w-full border border-slate-200 bg-secondary text-foreground hover:bg-neutral-surface sm:w-auto"
                   onClick={() => navigate(-1)}
                 >
                   إلغاء
@@ -141,7 +141,7 @@ export function PlaceOrderPage() {
           </section>
         </>
       ) : (
-        <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-12 text-center text-muted">
+        <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-12 text-center text-muted">
           لا توجد مكتبات نشطة متاحة حالياً.
         </Text>
       )}

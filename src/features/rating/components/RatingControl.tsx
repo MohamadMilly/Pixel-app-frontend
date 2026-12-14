@@ -52,7 +52,7 @@ export const RatingControl = memo(function RatingControl({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-3 rounded-xl border border-secondary bg-surface-disabled p-4"
+      className="space-y-3 rounded-xl border border-slate-200/90 bg-secondary p-3.5 sm:p-4"
       dir="rtl"
       noValidate
     >
@@ -67,7 +67,7 @@ export const RatingControl = memo(function RatingControl({
       <div className="flex flex-wrap items-center gap-3">
         <select
           aria-label={label}
-          className="rounded-lg border border-secondary bg-background px-3 py-2 text-sm text-foreground focus-visible:border-accent focus-visible:outline-none"
+          className="rounded-lg border border-slate-300/90 bg-background px-3 py-2 text-sm text-foreground focus-visible:border-accent focus-visible:outline-none"
           {...register("rating", {
             required: "التقييم مطلوب",
             valueAsNumber: true,

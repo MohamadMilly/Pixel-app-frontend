@@ -31,7 +31,7 @@ export const OrderItem = memo(function OrderItem({
   const showReceive = canReceive && order.status === "FULFILLED";
 
   return (
-    <article className="rounded-2xl border border-secondary/90 bg-background p-5 shadow-xs transition-shadow hover:shadow-sm sm:p-6">
+    <article className="rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs transition-shadow hover:shadow-sm sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1.5">
           <Heading level={2} className="text-xl sm:text-2xl">
@@ -46,7 +46,7 @@ export const OrderItem = memo(function OrderItem({
         </Badge>
       </div>
       <OrderMeta order={order} />
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-secondary/50 pt-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-3.5 sm:mt-5 sm:pt-4">
         <div className="flex flex-wrap items-center gap-4">
           <TextLink to={`${detailBasePath}/${order.id}`} className="px-0 text-sm">
             تفاصيل الطلب

@@ -8,10 +8,10 @@ type BadgeProps = ComponentPropsWithRef<"span"> & {
 };
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: "bg-secondary text-accent",
+  default: "border-slate-200 bg-background text-accent",
   success: "bg-success-surface text-success border-success",
   danger: "bg-danger-surface text-danger border-danger",
-  muted: "bg-neutral-surface text-muted",
+  muted: "border-slate-200/80 bg-neutral-surface text-muted",
 };
 
 export function Badge({

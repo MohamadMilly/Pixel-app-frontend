@@ -94,7 +94,7 @@ export function AdminDashboardPage() {
           return (
             <article
               key={card.title}
-              className="rounded-2xl border border-secondary bg-background p-5 shadow-sm"
+              className="rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-5"
             >
               <div className="flex items-center justify-between text-accent">
                 <Text className="text-sm font-medium">{card.title}</Text>
@@ -111,7 +111,7 @@ export function AdminDashboardPage() {
         })}
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-secondary bg-surface-disabled p-6">
+      <section className="space-y-3 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-6">
         <Heading level={2}>أدوات الإدارة الإضافية</Heading>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {shortcuts.map((item) => {
@@ -120,7 +120,7 @@ export function AdminDashboardPage() {
               <TextLink
                 key={item.to}
                 to={item.to}
-                className="flex items-center gap-2 rounded-xl border border-secondary bg-background p-4 hover:bg-secondary/30"
+                className="flex items-center gap-2 rounded-xl border border-slate-200/90 bg-background p-3.5 hover:bg-neutral-surface sm:p-4"
               >
                 <Icon size={18} aria-hidden="true" />
                 <span>{item.label}</span>

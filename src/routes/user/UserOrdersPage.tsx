@@ -131,7 +131,7 @@ export function UserOrdersPage() {
             next.delete("cursor");
             setSearchParams(next);
           }}
-          className="rounded-lg border border-secondary bg-background px-3 py-2 text-sm text-foreground focus-visible:border-accent focus-visible:outline-none"
+          className="rounded-xl border border-slate-300/90 bg-background px-3 py-2 text-sm text-foreground focus-visible:border-accent focus-visible:outline-none"
         >
           {STATUS_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -161,7 +161,7 @@ export function UserOrdersPage() {
           </div>
         </>
       ) : (
-        <section className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-10 text-center sm:py-14">
+        <section className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-10 text-center sm:py-14">
           <Heading level={2} className="text-2xl sm:text-3xl">
             لا توجد طلبات مطابقة
           </Heading>

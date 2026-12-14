@@ -41,7 +41,7 @@ export function AdminOrderDetailPage() {
         </Badge>
       </header>
 
-      <section className="space-y-4 rounded-2xl border border-secondary bg-background p-6 shadow-sm">
+      <section className="space-y-4 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-6">
         <Heading level={2}>{order.book.title}</Heading>
         <Text>
           المكتبة: {order.library.title} (#{order.library.id}) · المرسل: #

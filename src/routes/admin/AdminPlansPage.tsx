@@ -161,7 +161,7 @@ export function AdminPlansPage() {
 
       <form
         onSubmit={handleSubmit(onCreate)}
-        className="mb-8 space-y-4 rounded-2xl border border-secondary bg-surface-disabled p-5"
+        className="mb-8 space-y-4 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:p-5"
         noValidate
       >
         <Heading level={2} className="text-lg">
@@ -272,7 +272,7 @@ export function AdminPlansPage() {
           </div>
         </>
       ) : (
-        <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-12 text-center text-muted">
+        <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-12 text-center text-muted">
           لا توجد خطط مسجلة.
         </Text>
       )}

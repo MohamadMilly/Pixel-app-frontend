@@ -110,7 +110,7 @@ export function BooksListPage() {
 
         <Form
           method="get"
-          className="grid gap-3 rounded-2xl border border-secondary bg-surface-disabled p-4 sm:grid-cols-[1fr_200px_200px_auto]"
+          className="grid gap-3 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:grid-cols-[1fr_200px_200px_auto] sm:p-4"
         >
           <div className="relative">
             <Input
@@ -126,7 +126,7 @@ export function BooksListPage() {
             name="category"
             defaultValue={searchParams.get("category") ?? ""}
             aria-label="التصنيف"
-            className="rounded-lg border border-secondary bg-background px-3 py-2 text-sm text-foreground focus-visible:border-accent focus-visible:outline-none"
+            className="rounded-xl border border-slate-300/90 bg-background px-3 py-2 text-sm text-foreground focus-visible:border-accent focus-visible:outline-none"
           >
             <option value="">كل التصنيفات</option>
             {categories.map((cat) => (
@@ -140,7 +140,7 @@ export function BooksListPage() {
             name="orderBy"
             defaultValue={searchParams.get("orderBy") ?? "-createdAt"}
             aria-label="الترتيب"
-            className="rounded-lg border border-secondary bg-background px-3 py-2 text-sm text-foreground focus-visible:border-accent focus-visible:outline-none"
+            className="rounded-xl border border-slate-300/90 bg-background px-3 py-2 text-sm text-foreground focus-visible:border-accent focus-visible:outline-none"
           >
             <option value="-createdAt">الأحدث</option>
             <option value="-avgRating">الأعلى تقييماً</option>
@@ -173,7 +173,7 @@ export function BooksListPage() {
         </>
       ) : (
         <Text
-          className="rounded-2xl border border-dashed border-secondary bg-background px-4 py-10 text-center text-muted sm:py-12"
+          className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-10 text-center text-muted sm:py-12"
           dir="rtl"
         >
           لا توجد كتب مطابقة لخيارات البحث الحالية.

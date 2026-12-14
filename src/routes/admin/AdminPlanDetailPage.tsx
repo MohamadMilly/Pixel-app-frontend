@@ -128,7 +128,7 @@ export function AdminPlanDetailPage() {
 
       <form
         onSubmit={handleSubmit(onUpdate)}
-        className="space-y-4 rounded-2xl border border-secondary bg-background p-6 shadow-sm"
+        className="space-y-4 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-6"
         noValidate
       >
         <div className="grid gap-4 sm:grid-cols-3">

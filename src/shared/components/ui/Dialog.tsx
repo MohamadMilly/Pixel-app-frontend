@@ -132,7 +132,7 @@ function DialogContent({ children, className }: DialogContentProps) {
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         className={cn(
-          "animate-dialog-in relative z-10 w-full max-w-md rounded-2xl border border-secondary/90 bg-background p-6 shadow-2xl ring-1 ring-black/5",
+          "animate-dialog-in relative z-10 w-full max-w-md rounded-2xl border border-slate-200/90 bg-background p-4 shadow-2xl ring-1 ring-black/5 sm:p-6",
           className,
         )}
       >

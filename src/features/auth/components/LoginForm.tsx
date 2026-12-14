@@ -45,7 +45,7 @@ export const LoginForm = memo(function LoginForm({
   };
 
   return (
-    <section className="rounded-2xl border border-secondary bg-background p-6 shadow-sm sm:p-8">
+    <section className="rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-sm sm:p-8">
       <div className="mb-6 space-y-2 text-center">
         <Heading level={1} className="text-2xl sm:text-3xl">
           {title}
@@ -120,7 +120,7 @@ export const LoginForm = memo(function LoginForm({
       </form>
 
       {(signupPath || otherLoginLinks.length > 0) && (
-        <div className="mt-6 space-y-3 border-t border-secondary pt-4 text-center text-sm">
+        <div className="mt-6 space-y-3 border-t border-slate-200/90 pt-4 text-center text-sm">
           {signupPath && signupLabel && (
             <p className="text-muted">
               ليس لديك حساب؟{" "}

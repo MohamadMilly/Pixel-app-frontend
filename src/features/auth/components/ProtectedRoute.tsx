@@ -17,7 +17,7 @@ export function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
         dir="rtl"
         className="flex min-h-[70vh] items-center justify-center px-4"
       >
-        <div className="space-y-4 rounded-2xl border border-secondary bg-surface-disabled p-8 text-center">
+        <div className="space-y-4 rounded-2xl border border-slate-200/90 bg-secondary p-5 text-center shadow-xs sm:p-8">
           <h1 className="text-3xl font-bold text-foreground">غير مصرح</h1>
           <p className="text-muted">
             ليس لديك صلاحية للوصول إلى هذه الصفحة بصفتك الحالية.

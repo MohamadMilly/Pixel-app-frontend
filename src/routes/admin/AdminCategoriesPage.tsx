@@ -129,7 +129,7 @@ export function AdminCategoriesPage() {
 
       <form
         onSubmit={handleSubmit(onCreate)}
-        className="mb-8 flex flex-wrap items-start gap-3 rounded-2xl border border-secondary bg-surface-disabled p-4"
+        className="mb-8 flex flex-wrap items-start gap-3 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:p-4"
         noValidate
       >
         <div className="min-w-60 flex-1 space-y-1">
@@ -157,7 +157,7 @@ export function AdminCategoriesPage() {
             {categories.map((cat) => (
               <li
                 key={cat.id}
-                className="flex items-center justify-between gap-4 rounded-xl border border-secondary bg-background p-4"
+                className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:p-4"
               >
                 <span className="font-medium text-foreground">
                   {cat.name} (#{cat.id})
@@ -191,7 +191,7 @@ export function AdminCategoriesPage() {
           </div>
         </>
       ) : (
-        <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-12 text-center text-muted">
+        <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-12 text-center text-muted">
           لا توجد تصنيفات.
         </Text>
       )}

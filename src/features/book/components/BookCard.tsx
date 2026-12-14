@@ -17,12 +17,12 @@ export const BookCard = memo(function BookCard({
   detailsBasePath = "/bookslist",
 }: BookCardProps) {
   return (
-    <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-secondary/80 bg-white shadow-xs transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-secondary shadow-xs transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-md">
       <div
         style={{
           viewTransitionName: `book-${book.id}`,
         }}
-        className="h-44 w-full shrink-0 overflow-hidden bg-surface-disabled"
+        className="h-44 w-full shrink-0 overflow-hidden bg-background"
       >
         {book.thumbnailUrl ? (
           <Image
@@ -56,7 +56,7 @@ export const BookCard = memo(function BookCard({
           </div>
         )}
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-sm text-muted">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 text-sm text-muted">
           <span>
             {book.pages} صفحة · ({book.ratingCount} تقييم)
           </span>

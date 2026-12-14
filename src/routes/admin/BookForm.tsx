@@ -117,7 +117,7 @@ export function BookForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-6 rounded-2xl border border-secondary/90 bg-background p-6 shadow-xs sm:p-8"
+      className="space-y-5 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:space-y-6 sm:p-8"
       noValidate
     >
       {actionData?.error && (
@@ -203,12 +203,12 @@ export function BookForm({
       </div>
 
       {/* Thumbnail Cover (Upload IMAGE or external URL, never both) */}
-      <div className="space-y-3 rounded-2xl border border-secondary/70 bg-surface-disabled/50 p-4">
+      <div className="space-y-3 rounded-2xl border border-slate-200 bg-background/80 p-2.5 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-medium text-foreground">
             غلاف الكتاب (اختياري)
           </span>
-          <div className="inline-flex rounded-xl border border-secondary bg-background p-1 text-xs">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-secondary p-1 text-xs">
             <button
               type="button"
               onClick={() => handleModeSwitch("upload")}
@@ -276,8 +276,8 @@ export function BookForm({
                   className={cn(
                     "cursor-pointer rounded-full border px-3.5 py-1.5 text-sm transition-colors",
                     checked
-                      ? "border-accent bg-secondary font-medium text-accent"
-                      : "border-secondary bg-background text-foreground hover:bg-secondary/30",
+                      ? "border-accent bg-accent/10 font-medium text-accent"
+                      : "border-slate-200 bg-background text-foreground hover:bg-neutral-surface",
                   )}
                 >
                   <input
@@ -296,7 +296,7 @@ export function BookForm({
         )}
       </div>
 
-      <Button type="submit" disabled={isSubmitting} className="px-6 py-2.5">
+      <Button type="submit" disabled={isSubmitting} className="w-full px-6 py-2.5 sm:w-auto">
         {isSubmitting ? "جارٍ الحفظ..." : submitLabel}
       </Button>
     </form>

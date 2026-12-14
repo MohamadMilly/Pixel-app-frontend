@@ -13,7 +13,7 @@ export const LibraryListItem = memo(function LibraryListItem({
   children,
 }: LibraryListItemProps) {
   return (
-    <li className="flex flex-col gap-4 rounded-xl border border-secondary/70 bg-background p-4 transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-5">
+    <li className="flex flex-col gap-4 rounded-xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div className="min-w-0 space-y-1">
         <Text className="flex flex-wrap items-center gap-2 font-semibold text-foreground">
           <span>{library.title}</span>

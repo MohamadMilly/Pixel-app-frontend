@@ -71,21 +71,21 @@ export function LibraryDashboardPage() {
       )}
 
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-secondary bg-background p-5">
+        <div className="rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-5">
           <Text className="text-sm">سعر الصفحة</Text>
           <PriceDisplay
             amount={library.pagePrice}
             className="mt-1 text-2xl font-bold text-accent"
           />
         </div>
-        <div className="rounded-2xl border border-secondary bg-background p-5">
+        <div className="rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-5">
           <Text className="text-sm">الرسوم الإضافية</Text>
           <PriceDisplay
             amount={library.extraFees}
             className="mt-1 text-2xl font-bold text-foreground"
           />
         </div>
-        <div className="flex flex-col justify-center gap-2 rounded-2xl border border-secondary bg-surface-disabled p-5">
+        <div className="flex flex-col justify-center gap-2 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-5">
           <TextLink to="/library/profile" className="px-0 text-sm">
             <UserCog size={16} aria-hidden="true" />
             تعديل بيانات المكتبة
@@ -115,7 +115,7 @@ export function LibraryDashboardPage() {
               canReceive={false}
             />
           ) : (
-            <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-10 text-center text-muted">
+            <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-10 text-center text-muted">
               لا توجد طلبات واردة حالياً.
             </Text>
           )}

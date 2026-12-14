@@ -84,13 +84,13 @@ export function AdminOrdersPage() {
 
         <Form
           method="get"
-          className="grid gap-3 rounded-2xl border border-secondary bg-surface-disabled p-4 sm:grid-cols-5"
+          className="grid gap-3 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:grid-cols-5 sm:p-4"
         >
           <select
             name="status"
             defaultValue={searchParams.get("status") ?? ""}
             aria-label="حالة الطلب"
-            className="rounded-lg border border-secondary bg-background px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300/90 bg-background px-3 py-2 text-sm"
           >
             <option value="">كل الحالات</option>
             <option value="PENDING">PENDING</option>
@@ -138,7 +138,7 @@ export function AdminOrdersPage() {
           </div>
         </>
       ) : (
-        <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-12 text-center text-muted">
+        <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-12 text-center text-muted">
           لا توجد طلبات مطابقة.
         </Text>
       )}

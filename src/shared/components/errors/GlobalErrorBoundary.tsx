@@ -17,9 +17,9 @@ export function GlobalErrorBoundary() {
     >
       <section
         role="alert"
-        className="w-full h-full max-w-xl rounded-2xl border border-secondary bg-surface-disabled p-6 text-center shadow-sm sm:p-10"
+        className="h-full w-full max-w-xl rounded-2xl border border-slate-200/90 bg-secondary p-4 text-center shadow-sm sm:p-10"
       >
-        <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-full bg-secondary/60 text-accent">
+        <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-full bg-background text-accent shadow-2xs">
           <TriangleAlert aria-hidden="true" size={28} />
         </div>
         <Heading className="mb-3 text-2xl sm:text-3xl">{title}</Heading>

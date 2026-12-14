@@ -22,13 +22,13 @@ type BookDetailsProps = {
 
 export const BookDetails = memo(function BookDetails({ book }: BookDetailsProps) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-secondary bg-background shadow-sm">
+    <article className="overflow-hidden rounded-2xl border border-slate-200/90 bg-secondary shadow-sm">
       <div className="grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div
           style={{
             viewTransitionName: `book-${book.id}`,
           }}
-          className="h-full max-h-120 min-h-72 bg-surface-disabled"
+          className="h-full max-h-120 min-h-72 border-b border-slate-200/80 bg-background md:border-b-0 md:border-l"
         >
           {book.thumbnailUrl ? (
             <Image
@@ -41,7 +41,7 @@ export const BookDetails = memo(function BookDetails({ book }: BookDetailsProps)
           )}
         </div>
 
-        <div className="flex min-w-0 flex-col gap-6 p-5 sm:p-8 lg:p-10">
+        <div className="flex min-w-0 flex-col gap-5 p-4 sm:gap-6 sm:p-8 lg:p-10">
           <div className="flex items-start gap-3 text-accent">
             <BookOpenText
               aria-hidden="true"
@@ -70,13 +70,13 @@ export const BookDetails = memo(function BookDetails({ book }: BookDetailsProps)
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="min-w-0 rounded-xl border border-secondary bg-surface-disabled p-4">
+            <div className="min-w-0 rounded-xl border border-slate-200/90 bg-background p-3.5 sm:p-4">
               <Text className="mb-2 text-sm">عدد الصفحات</Text>
               <p className="text-lg font-semibold text-foreground">
                 {book.pages} صفحة
               </p>
             </div>
-            <div className="min-w-0 rounded-xl border border-secondary bg-surface-disabled p-4">
+            <div className="min-w-0 rounded-xl border border-slate-200/90 bg-background p-3.5 sm:p-4">
               <Text className="mb-2 text-sm">تقييم القراء</Text>
               <p
                 aria-label={`التقييم ${book.avgRating} من 5`}
@@ -96,7 +96,7 @@ export const BookDetails = memo(function BookDetails({ book }: BookDetailsProps)
           </div>
 
           {book.price && (
-            <div className="rounded-xl border border-secondary bg-secondary/20 p-4">
+            <div className="rounded-xl border border-slate-200/90 bg-background p-4">
               <Text className="text-sm">السعر في المكتبة المختارة</Text>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                 <Text className="text-sm text-muted">
@@ -112,7 +112,7 @@ export const BookDetails = memo(function BookDetails({ book }: BookDetailsProps)
           )}
 
           {book.file?.signedUrl && (
-            <div className="rounded-xl border border-secondary bg-surface-disabled p-4">
+            <div className="rounded-xl border border-slate-200/90 bg-background p-4">
               <a
                 href={book.file.signedUrl}
                 target="_blank"
@@ -125,7 +125,7 @@ export const BookDetails = memo(function BookDetails({ book }: BookDetailsProps)
             </div>
           )}
 
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-secondary pt-5">
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-5">
             <Text className="text-sm text-muted">
               {book.hasFile
                 ? "ملف الكتاب جاهز للطباعة لدى المكتبات المعتمدة."

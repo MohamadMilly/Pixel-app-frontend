@@ -87,7 +87,7 @@ export function AdminAuditPage() {
 
         <Form
           method="get"
-          className="grid gap-3 rounded-2xl border border-secondary bg-surface-disabled p-4 sm:grid-cols-3 lg:grid-cols-6"
+          className="grid gap-3 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:grid-cols-3 sm:p-4 lg:grid-cols-6"
         >
           <Input
             name="action"
@@ -137,7 +137,7 @@ export function AdminAuditPage() {
           </div>
         </>
       ) : (
-        <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-12 text-center text-muted">
+        <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-12 text-center text-muted">
           لا توجد سجلات مطابقة.
         </Text>
       )}

@@ -161,7 +161,7 @@ export function LibraryProfilePage() {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5 rounded-2xl border border-secondary bg-background p-6 shadow-sm"
+        className="space-y-5 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-6"
         noValidate
       >
         <div className="grid gap-4 sm:grid-cols-2">
@@ -200,7 +200,7 @@ export function LibraryProfilePage() {
           </div>
         </div>
 
-        <div className="h-64 w-full overflow-hidden rounded-xl border border-secondary">
+        <div className="h-64 w-full overflow-hidden rounded-xl border border-slate-200/90 bg-background">
           <MapContainer center={[lat, lng]} zoom={13} className="h-full w-full">
             <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
             <MapClickPicker

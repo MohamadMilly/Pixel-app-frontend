@@ -19,7 +19,7 @@ export const PlanCard = memo(function PlanCard({
 }: PlanCardProps) {
   return (
     <article
-      className="flex flex-col justify-between gap-4 rounded-2xl border border-secondary bg-background p-5 shadow-sm"
+      className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-5"
       dir="rtl"
     >
       <div className="space-y-2">
@@ -36,7 +36,7 @@ export const PlanCard = memo(function PlanCard({
           <Text className="text-sm">{plan.description}</Text>
         )}
 
-        <dl className="grid grid-cols-2 gap-3 border-t border-secondary/60 pt-3 text-sm">
+        <dl className="grid grid-cols-2 gap-3 border-t border-slate-200/80 pt-3 text-sm">
           <div>
             <dt className="text-muted">المدة</dt>
             <dd className="font-semibold text-foreground">
@@ -52,7 +52,7 @@ export const PlanCard = memo(function PlanCard({
         </dl>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-secondary/60 pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-3">
         {detailTo && (
           <TextLink to={detailTo} className="px-0 text-sm">
             تفاصيل الخطة

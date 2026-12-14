@@ -27,7 +27,7 @@ export const LibrariesMap = memo(function LibrariesMap({
     <div
       role="region"
       aria-label="مواقع المكتبات"
-      className="h-72 w-full overflow-hidden rounded-xl border border-secondary sm:h-96"
+      className="h-72 w-full overflow-hidden rounded-xl border border-slate-200/90 sm:h-96"
     >
       <MapContainer
         center={center}

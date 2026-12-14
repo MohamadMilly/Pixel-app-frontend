@@ -138,7 +138,7 @@ export function LibrarySignupPage() {
   };
 
   return (
-    <section className="rounded-2xl border border-secondary bg-background p-6 shadow-sm sm:p-8">
+    <section className="rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-sm sm:p-8">
       <div className="mb-6 space-y-2 text-center">
         <Heading level={1} className="text-2xl sm:text-3xl">
           تسجيل مكتبة جديدة
@@ -267,7 +267,7 @@ export function LibrarySignupPage() {
           <span className="block text-sm font-medium">
             تحديد موقع المكتبة على الخريطة (انقر لاختيار الموقع)
           </span>
-          <div className="h-52 w-full overflow-hidden rounded-xl border border-secondary">
+          <div className="h-52 w-full overflow-hidden rounded-xl border border-slate-200/90">
             <MapContainer
               center={[lat, lng]}
               zoom={13}

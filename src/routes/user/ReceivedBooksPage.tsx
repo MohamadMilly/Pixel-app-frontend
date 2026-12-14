@@ -102,9 +102,9 @@ export function ReceivedBooksPage() {
             {books.map((book) => (
               <article
                 key={book.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-secondary bg-background shadow-sm"
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-secondary shadow-xs"
               >
-                <div className="h-44 w-full bg-surface-disabled">
+                <div className="h-44 w-full bg-background">
                   {book.thumbnailUrl ? (
                     <Image
                       src={book.thumbnailUrl}
@@ -151,7 +151,7 @@ export function ReceivedBooksPage() {
           </div>
         </>
       ) : (
-        <Text className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-4 py-12 text-center text-muted">
+        <Text className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-12 text-center text-muted">
           لم تستلم أي كتب بعد.
         </Text>
       )}

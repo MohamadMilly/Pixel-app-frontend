@@ -118,7 +118,7 @@ export function UserOrderDetailPage() {
         </div>
       )}
 
-      <section className="space-y-6 rounded-2xl border border-secondary bg-background p-6 shadow-sm">
+      <section className="space-y-5 rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:space-y-6 sm:p-6">
         <div className="space-y-2">
           <Heading level={2}>{order.book.title}</Heading>
           <Text>
@@ -134,7 +134,7 @@ export function UserOrderDetailPage() {
 
         <OrderMeta order={order} />
 
-        <dl className="grid gap-3 rounded-xl border border-secondary/70 bg-surface-disabled p-4 text-sm sm:grid-cols-3">
+        <dl className="grid gap-3 rounded-xl border border-slate-200/90 bg-background p-3.5 text-sm sm:grid-cols-3 sm:p-4">
           <div>
             <dt className="text-muted">سعر الصفحة وقت الطلب</dt>
             <dd className="mt-1 font-medium">

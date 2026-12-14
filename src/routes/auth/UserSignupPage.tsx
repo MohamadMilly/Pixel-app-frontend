@@ -78,12 +78,14 @@ export function UserSignupPage() {
   };
 
   return (
-    <section className="rounded-2xl border border-secondary bg-background p-6 shadow-sm sm:p-8">
+    <section className="rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-sm sm:p-8">
       <div className="mb-6 space-y-2 text-center">
         <Heading level={1} className="text-2xl sm:text-3xl">
           إنشاء حساب مستخدم
         </Heading>
-        <Text className="text-sm">انضم لطلب طباعة الكتب من أقرب مكتبة إليك</Text>
+        <Text className="text-sm">
+          انضم لطلب طباعة الكتب من أقرب مكتبة إليك
+        </Text>
       </div>
 
       {actionData?.error && (
@@ -102,11 +104,11 @@ export function UserSignupPage() {
               htmlFor="firstname"
               className="block text-sm font-medium text-foreground"
             >
-              الاسم الأول (اختياري)
+              الاسم الأول
             </label>
             <Input
               id="firstname"
-              placeholder="مثال: مروان"
+              placeholder="مثال: أحمد"
               {...register("firstname", {
                 maxLength: { value: 50, message: "الحد الأقصى 50 حرفاً" },
               })}
@@ -121,11 +123,11 @@ export function UserSignupPage() {
               htmlFor="lastname"
               className="block text-sm font-medium text-foreground"
             >
-              الكنية (اختياري)
+              الكنية
             </label>
             <Input
               id="lastname"
-              placeholder="مثال: نويلاتي"
+              placeholder="اكتب الكنية..."
               {...register("lastname", {
                 maxLength: { value: 50, message: "الحد الأقصى 50 حرفاً" },
               })}

@@ -164,7 +164,7 @@ export const Sidebar = memo(function Sidebar({
       {/* Mobile top bar */}
       <header
         dir="rtl"
-        className="sticky top-0 z-40 flex items-center justify-between border-b border-secondary/80 bg-background/85 px-4 py-3 backdrop-blur-md lg:hidden"
+        className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-200/80 bg-background/85 px-3 py-3 backdrop-blur-md sm:px-4 lg:hidden"
       >
         <div className="flex items-center gap-3">
           <button
@@ -173,7 +173,7 @@ export const Sidebar = memo(function Sidebar({
             aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
             aria-expanded={mobileOpen}
             aria-controls="app-sidebar"
-            className="inline-flex size-10 items-center justify-center rounded-xl border border-secondary bg-background text-foreground transition-colors hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            className="inline-flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-background text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/20"
           >
             {mobileOpen ? (
               <X size={20} aria-hidden="true" />
@@ -205,7 +205,7 @@ export const Sidebar = memo(function Sidebar({
           {account ? (
             <Link
               to="/profile"
-              className="rounded-xl border border-secondary/80 bg-surface-disabled px-3 py-1.5 text-xs font-medium text-foreground hover:bg-secondary/40"
+              className="rounded-xl border border-slate-200 bg-secondary px-3 py-1.5 text-xs font-medium text-foreground hover:bg-neutral-surface"
             >
               {account.username || "حسابي"}
             </Link>
@@ -235,11 +235,11 @@ export const Sidebar = memo(function Sidebar({
         dir="rtl"
         aria-label="التنقل الرئيسي"
         className={cn(
-          "fixed inset-y-0 right-0 z-9999 flex w-72 flex-col border-l border-secondary/80 bg-background/95 p-4 backdrop-blur-md transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:z-30 lg:h-dvh lg:shrink-0 lg:translate-x-0",
+          "fixed inset-y-0 right-0 z-9999 flex w-72 flex-col border-l border-slate-200/80 bg-background/95 p-4 backdrop-blur-md transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:z-30 lg:h-dvh lg:shrink-0 lg:translate-x-0",
           mobileOpen ? "translate-x-0 shadow-2xl" : "translate-x-full",
         )}
       >
-        <div className="mb-5 flex items-center justify-between border-b border-secondary/70 pb-4">
+        <div className="mb-5 flex items-center justify-between border-b border-slate-200/80 pb-4">
           <Link
             to="/bookslist"
             onClick={closeMobile}
@@ -274,7 +274,7 @@ export const Sidebar = memo(function Sidebar({
           <Link
             to="/profile"
             onClick={closeMobile}
-            className="mb-5 flex items-center gap-3 rounded-2xl border border-secondary/80 bg-surface-disabled p-3 transition-colors hover:border-accent/40 hover:bg-secondary/25"
+            className="mb-5 flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-secondary p-3 transition-colors hover:border-accent/40 hover:bg-neutral-surface"
           >
             <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-secondary">
               <Image
@@ -323,7 +323,7 @@ export const Sidebar = memo(function Sidebar({
           </ul>
         </nav>
 
-        <div className="mt-4 space-y-2 border-t border-secondary/70 pt-4">
+        <div className="mt-4 space-y-2 border-t border-slate-200/80 pt-4">
           {account && (
             <div className="flex flex-wrap gap-1">
               <AppNavLink

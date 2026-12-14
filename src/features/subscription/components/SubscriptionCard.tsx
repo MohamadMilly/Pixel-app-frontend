@@ -40,7 +40,7 @@ export const SubscriptionCard = memo(function SubscriptionCard({
 }: SubscriptionCardProps) {
   return (
     <article
-      className="rounded-2xl border border-secondary bg-background p-5 shadow-sm"
+      className="rounded-2xl border border-slate-200/90 bg-secondary p-4 shadow-xs sm:p-5"
       dir="rtl"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -58,7 +58,7 @@ export const SubscriptionCard = memo(function SubscriptionCard({
         </Badge>
       </div>
 
-      <dl className="mt-4 grid gap-3 border-t border-secondary/60 pt-4 text-sm sm:grid-cols-3">
+      <dl className="mt-4 grid gap-3 border-t border-slate-200/80 pt-4 text-sm sm:grid-cols-3">
         <div>
           <dt className="text-muted">تاريخ الطلب</dt>
           <dd className="mt-0.5 font-medium">

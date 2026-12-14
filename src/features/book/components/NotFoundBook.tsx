@@ -4,7 +4,7 @@ import { Text } from "../../../shared/components/ui/Text";
 
 export function NotFoundBook() {
   return (
-    <section className="rounded-2xl border border-dashed border-secondary bg-surface-disabled px-5 py-12 text-center">
+    <section className="rounded-2xl border border-dashed border-slate-300 bg-secondary px-4 py-10 text-center sm:px-5 sm:py-12">
       <Heading className="text-2xl" level={1}>
         لم يتم العثور على الكتاب
       </Heading>

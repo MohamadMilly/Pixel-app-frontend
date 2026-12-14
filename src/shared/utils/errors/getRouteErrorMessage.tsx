@@ -4,7 +4,7 @@ import type { UnifiedError } from "../../types/error.types";
 export function getRouteErrorMessage(error: unknown) {
   let title = "حدث خطأ غير معروف";
   let content: string | null = null;
-
+  
   if (isRouteErrorResponse(error)) {
     title = `${error.status} ${error.statusText}`;
     content =

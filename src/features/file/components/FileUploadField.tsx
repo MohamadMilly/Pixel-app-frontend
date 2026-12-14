@@ -174,15 +174,15 @@ export const FileUploadField = memo(function FileUploadField({
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
       className={cn(
-        "space-y-3 rounded-2xl border-2 border-dashed p-4 transition-colors",
+        "space-y-2.5 rounded-2xl border-2 border-dashed p-2.5 transition-colors sm:space-y-3 sm:p-4",
         isDragging
-          ? "border-accent bg-secondary/30"
-          : "border-secondary/90 bg-surface-disabled",
+          ? "border-accent bg-neutral-surface"
+          : "border-slate-300 bg-background",
       )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <label className="flex flex-1 cursor-pointer items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary/80 text-accent">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <label className="flex flex-1 cursor-pointer items-center gap-2.5 sm:gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-accent sm:size-11">
             {isImage ? (
               <ImageIcon size={20} aria-hidden="true" />
             ) : (
@@ -193,7 +193,7 @@ export const FileUploadField = memo(function FileUploadField({
             <p className="text-sm font-semibold text-foreground">
               {label ?? defaultLabel}
             </p>
-            <p className="text-xs text-muted">
+            <p className="text-xs leading-snug text-muted">
               {helperText ?? defaultHelper}
             </p>
           </div>
@@ -219,7 +219,7 @@ export const FileUploadField = memo(function FileUploadField({
       </div>
 
       {isImage && previewUrl && (
-        <div className="overflow-hidden rounded-xl border border-secondary bg-background p-2">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-secondary p-2">
           <img
             src={previewUrl}
             alt="معاينة الغلاف"
@@ -229,7 +229,7 @@ export const FileUploadField = memo(function FileUploadField({
       )}
 
       {!isImage && selectedFileName && status !== "error" && (
-        <div className="flex items-center gap-2 rounded-xl border border-secondary/70 bg-background px-3 py-2 text-xs text-foreground">
+        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-secondary px-3 py-2 text-xs text-foreground">
           <FileText size={15} className="text-accent" aria-hidden="true" />
           <span className="truncate font-medium">{selectedFileName}</span>
         </div>

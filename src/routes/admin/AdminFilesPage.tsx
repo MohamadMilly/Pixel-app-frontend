@@ -83,8 +83,8 @@ export function AdminFilesPage() {
       </header>
 
       <div className="space-y-8">
-        <section className="space-y-3">
-          <div className="inline-flex rounded-xl border border-secondary bg-background p-1 text-sm">
+        <section className="space-y-3 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:p-5">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-background p-1 text-sm">
             <button
               type="button"
               onClick={() => setPurpose("FILE")}
@@ -118,7 +118,7 @@ export function AdminFilesPage() {
 
         <form
           onSubmit={handleSubmit(onVerifySubmit)}
-          className="space-y-3 rounded-2xl border border-secondary bg-background p-5 shadow-xs"
+          className="space-y-3 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:p-5"
           noValidate
         >
           <Heading level={2} className="text-lg">
@@ -163,7 +163,7 @@ export function AdminFilesPage() {
               {displayFiles.map((file) => (
                 <li
                   key={file.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-secondary bg-background p-4"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:p-4"
                 >
                   <div>
                     <p className="font-semibold">
