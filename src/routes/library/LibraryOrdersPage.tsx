@@ -11,6 +11,7 @@ import { Inbox } from "lucide-react";
 import { ordersApi } from "../../api/modules/orders/ordersApi";
 import type { PageInfo } from "../../api/types/response.types";
 import { OrderItem } from "../../features/order/components/OrderItem";
+import { RejectOrderDialog } from "../../features/order/components/RejectOrderDialog";
 import { PageContainer } from "../../shared/components/layout/PageContainer";
 import { PageTitle } from "../../shared/components/layout/PageTitle";
 import { Button } from "../../shared/components/ui/Button";
@@ -64,7 +65,10 @@ export async function libraryOrdersAction({ request }: ActionFunctionArgs) {
   }
 
   if (intent === "reject") {
-    const [err] = await to<unknown, UnifiedError>(ordersApi.reject(orderId));
+    const reason = String(formData.get("reason") ?? "").trim();
+    const [err] = await to<unknown, UnifiedError>(
+      ordersApi.reject(orderId, reason || undefined),
+    );
     return err ? { error: err.message } : { success: "تم رفض الطلب." };
   }
 
@@ -168,14 +172,9 @@ export function LibraryOrdersPage() {
                             />
                             <Button type="submit">قبول</Button>
                           </Form>
-                          <ConfirmDialog
+                          <RejectOrderDialog
+                            orderId={order.id}
                             triggerLabel="رفض"
-                            triggerVariant="danger"
-                            confirmVariant="danger"
-                            title="تأكيد رفض الطلب"
-                            description={`هل أنت متأكد من رفض الطلب #${order.id}؟ لا يمكن التراجع عن الرفض.`}
-                            confirmLabel="نعم، رفض الطلب"
-                            formFields={{ intent: "reject", orderId: order.id }}
                           />
                         </>
                       )}

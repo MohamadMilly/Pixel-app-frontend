@@ -90,9 +90,11 @@ export class OrdersApi {
     return response.data;
   }
 
-  async reject(orderId: number) {
+  async reject(orderId: number, reason?: string) {
+    const trimmed = reason?.trim();
     const response = await this.api.patch<ApiSuccessResponse<OrderView>>(
       `/orders/${orderId}/reject`,
+      trimmed ? { reason: trimmed } : undefined,
     );
     return response.data;
   }

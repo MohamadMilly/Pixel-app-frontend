@@ -9,6 +9,7 @@ export type OrderStatus =
 export type OrderView = {
   id: number;
   status: OrderStatus;
+  reason: string;
   book: { id: number; title: string; pages: number };
   library: { id: number; title: string };
   senderId: number;

@@ -7,13 +7,19 @@ import {
 import { describe, expect, it } from "vitest";
 import type { OrderView } from "../../../shared/types/order.type";
 import { OrdersList } from "./OrdersList";
+import { RejectOrderDialog } from "./RejectOrderDialog";
 
 // Justification (Case B test update for confirmation dialog & data router):
 // OrderItem uses ConfirmDialog (which renders a React Router <Form> inside Dialog.Content after clicking
 // the trigger), so tests render via createMemoryRouter and verify the two-step confirmation flow.
-const makeOrder = (status: OrderView["status"], id = 1): OrderView => ({
+const makeOrder = (
+  status: OrderView["status"],
+  id = 1,
+  reason = "",
+): OrderView => ({
   id,
   status,
+  reason,
   book: { id: 3, title: "تصميم البرمجيات", pages: 200 },
   library: { id: 5, title: "مكتبة الشام" },
   senderId: 9,
@@ -114,5 +120,81 @@ describe("Order feature components", () => {
     expect(
       screen.queryByRole("button", { name: "تأكيد الاستلام" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("displays rejection reason only when status is REJECTED and reason is non-empty", async () => {
+    const router = createMemoryRouter(
+      [
+        {
+          path: "/",
+          element: (
+            <OrdersList
+              orders={[
+                makeOrder("REJECTED", 10, "نفاد الورق المناسب"),
+                makeOrder("REJECTED", 11, ""),
+                makeOrder("PENDING", 12, "سبب متجاهل"),
+              ]}
+            />
+          ),
+        },
+      ],
+      { initialEntries: ["/"] },
+    );
+
+    render(<RouterProvider router={router} />);
+
+    await waitFor(() => {
+      expect(screen.getByText("نفاد الورق المناسب")).toBeInTheDocument();
+    });
+    expect(screen.getAllByText(/سبب الرفض:/)).toHaveLength(1);
+    expect(screen.queryByText("سبب متجاهل")).not.toBeInTheDocument();
+  });
+
+  it("submits reject intent with optional reason from RejectOrderDialog", async () => {
+    const submitted: Array<{
+      intent: string | null;
+      orderId: string | null;
+      reason: string | null;
+    }> = [];
+    const router = createMemoryRouter(
+      [
+        {
+          path: "/",
+          action: async ({ request }: ActionFunctionArgs) => {
+            const fd = await request.formData();
+            submitted.push({
+              intent: fd.get("intent") as string | null,
+              orderId: fd.get("orderId") as string | null,
+              reason: fd.get("reason") as string | null,
+            });
+            return { ok: true };
+          },
+          element: <RejectOrderDialog orderId={77} triggerLabel="رفض" />,
+        },
+      ],
+      { initialEntries: ["/"] },
+    );
+
+    render(<RouterProvider router={router} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "رفض" }));
+    const textarea = screen.getByLabelText("سبب الرفض (اختياري)");
+    expect(textarea).toHaveAttribute("maxLength", "500");
+
+    fireEvent.change(textarea, {
+      target: { value: "Out of paper for this book size" },
+    });
+    expect(screen.getByText("31/500")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "نعم، رفض الطلب" }));
+    await waitFor(() => {
+      expect(submitted).toEqual([
+        {
+          intent: "reject",
+          orderId: "77",
+          reason: "Out of paper for this book size",
+        },
+      ]);
+    });
   });
 });

@@ -239,4 +239,24 @@ describe("API modules & Axios interceptor contract", () => {
     });
     expect(refreshSpy).not.toHaveBeenCalled();
   });
+
+  it("sends optional trimmed reason in OrdersApi.reject when provided and omits body when empty", async () => {
+    installTransport((config) =>
+      makeResponse(config, 200, { success: true, data: { id: 1 } }),
+    );
+
+    await new OrdersApi(apiInstance).reject(15, "  Out of paper  ");
+    await new OrdersApi(apiInstance).reject(16, "   ");
+    await new OrdersApi(apiInstance).reject(17);
+
+    expect(recorded[0].method).toBe("PATCH");
+    expect(recorded[0].url).toBe("/orders/15/reject");
+    expect(recorded[0].data).toEqual({ reason: "Out of paper" });
+
+    expect(recorded[1].url).toBe("/orders/16/reject");
+    expect(recorded[1].data).toBeUndefined();
+
+    expect(recorded[2].url).toBe("/orders/17/reject");
+    expect(recorded[2].data).toBeUndefined();
+  });
 });

@@ -12,6 +12,7 @@ import {
 } from "../../api/modules/books/booksApi";
 import { ordersApi } from "../../api/modules/orders/ordersApi";
 import { OrderMeta } from "../../features/order/components/OrderMeta";
+import { RejectOrderDialog } from "../../features/order/components/RejectOrderDialog";
 import { PageContainer } from "../../shared/components/layout/PageContainer";
 import { PageTitle } from "../../shared/components/layout/PageTitle";
 import { Badge } from "../../shared/components/ui/Badge";
@@ -63,7 +64,10 @@ export async function libraryOrderDetailAction({
     return err ? { error: err.message } : { message: "تم قبول الطلب." };
   }
   if (intent === "reject") {
-    const [err] = await to<unknown, UnifiedError>(ordersApi.reject(orderId));
+    const reason = String(formData.get("reason") ?? "").trim();
+    const [err] = await to<unknown, UnifiedError>(
+      ordersApi.reject(orderId, reason || undefined),
+    );
     return err ? { error: err.message } : { message: "تم رفض الطلب." };
   }
   if (intent === "fulfill") {
@@ -141,14 +145,9 @@ export function LibraryOrderDetailPage() {
                 <input type="hidden" name="intent" value="accept" />
                 <Button type="submit">قبول الطلب</Button>
               </Form>
-              <ConfirmDialog
+              <RejectOrderDialog
+                orderId={order.id}
                 triggerLabel="رفض الطلب"
-                triggerVariant="danger"
-                confirmVariant="danger"
-                title="تأكيد رفض الطلب"
-                description={`هل أنت متأكد من رفض الطلب #${order.id}؟ لا يمكن التراجع عن هذا الإجراء.`}
-                confirmLabel="نعم، رفض الطلب"
-                formFields={{ intent: "reject" }}
               />
             </>
           )}
