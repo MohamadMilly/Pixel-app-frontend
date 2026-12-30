@@ -1,19 +1,49 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { forwardRef, useImperativeHandle, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import type { Book } from "../../../shared/types/book.type";
-import type { Library } from "../../../shared/types/library.type";
+import type { Library, LibraryMarker } from "../../../shared/types/library.type";
 import { LibrariesMap } from "./LibrariesMap";
 import { LibraryBookPriceDetails } from "./LibraryBookPriceDetails";
 import { SelectLibraryList } from "./SelectLibraryList";
 
+const mockLocate = vi.fn();
+const mockFlyTo = vi.fn();
+const mockGetZoom = vi.fn(() => 13);
+const mockGetBounds = vi.fn(() => ({
+  getSouth: () => 33.4,
+  getNorth: () => 33.6,
+  getWest: () => 36.1,
+  getEast: () => 36.4,
+}));
+
+let registeredEvents: Record<string, (e?: unknown) => void> = {};
+
 vi.mock("react-leaflet", () => ({
-  MapContainer: ({ children }: { children: ReactNode }) => (
-    <div data-testid="leaflet-map">{children}</div>
-  ),
+  MapContainer: forwardRef(function MockMapContainer(
+    { children }: { children: ReactNode },
+    ref,
+  ) {
+    useImperativeHandle(ref, () => ({
+      locate: mockLocate,
+    }));
+    return <div data-testid="leaflet-map">{children}</div>;
+  }),
   TileLayer: () => null,
   Marker: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  CircleMarker: ({ children }: { children: ReactNode }) => (
+    <div data-testid="user-location-marker">{children}</div>
+  ),
   Popup: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  useMapEvents: (handlers: Record<string, (e?: unknown) => void>) => {
+    registeredEvents = handlers;
+    return {
+      locate: mockLocate,
+      flyTo: mockFlyTo,
+      getZoom: mockGetZoom,
+      getBounds: mockGetBounds,
+    };
+  },
 }));
 
 const sampleBook: Book = {
@@ -37,6 +67,22 @@ const sampleLibraries: Library[] = [
     pagePrice: 100,
     extraFees: 500,
     avgRating: 4.8,
+  },
+];
+
+const sampleMarkers: LibraryMarker[] = [
+  {
+    id: 10,
+    title: "مكتبة الأمل",
+    latitude: 33.51,
+    longitude: 36.27,
+    price: {
+      bookId: 1,
+      pageCount: 100,
+      pagePrice: 120,
+      extraFees: 300,
+      total: 12300,
+    },
   },
 ];
 
@@ -66,22 +112,58 @@ describe("Library feature components", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "اختيار" }));
-    expect(handleSelect).toHaveBeenCalledWith(10);
+    expect(handleSelect).toHaveBeenCalledWith(sampleLibraries[0]);
   });
 
-  it("renders LibrariesMap and allows selecting library from marker popup", () => {
+  it("renders LibrariesMap with price details popup and allows selecting library", () => {
     const handleSelect = vi.fn();
     render(
       <LibrariesMap
-        libraries={sampleLibraries}
+        libraries={sampleMarkers}
         selectedId={10}
         handleSelect={handleSelect}
       />,
     );
 
     expect(screen.getByTestId("leaflet-map")).toBeInTheDocument();
+    expect(screen.getByText("رسوم إضافية")).toBeInTheDocument();
+    expect(screen.getByText("الإجمالي")).toBeInTheDocument();
     const btn = screen.getByRole("button", { name: "تم الاختيار" });
     fireEvent.click(btn);
-    expect(handleSelect).toHaveBeenCalledWith(10);
+    expect(handleSelect).toHaveBeenCalledWith(sampleMarkers[0]);
+  });
+
+  it("triggers map.locate on mount when autoLocate=true, flies on locationfound, and emits bounds", () => {
+    const onBoundsChange = vi.fn();
+    render(
+      <LibrariesMap
+        libraries={sampleMarkers}
+        selectedId={null}
+        handleSelect={vi.fn()}
+        autoLocate={true}
+        showLocateButton={true}
+        onBoundsChange={onBoundsChange}
+      />,
+    );
+
+    expect(mockLocate).toHaveBeenCalledTimes(1);
+    expect(onBoundsChange).toHaveBeenCalledWith({
+      minLat: 33.4,
+      maxLat: 33.6,
+      minLng: 36.1,
+      maxLng: 36.4,
+    });
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "الانتقال إلى موقعي" }),
+    );
+    expect(mockLocate).toHaveBeenCalledTimes(2);
+
+    const foundLatLng = { lat: 33.52, lng: 36.28 };
+    registeredEvents.locationfound?.({ latlng: foundLatLng });
+    expect(mockFlyTo).toHaveBeenCalledWith(foundLatLng, 13);
+
+    registeredEvents.moveend?.();
+    expect(onBoundsChange).toHaveBeenCalledTimes(2);
   });
 });

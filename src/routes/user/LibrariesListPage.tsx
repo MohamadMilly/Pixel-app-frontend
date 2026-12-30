@@ -24,6 +24,7 @@ import { Spinner } from "../../shared/components/ui/Spinner";
 import { Text } from "../../shared/components/ui/Text";
 import { TextLink } from "../../shared/components/ui/TextLink";
 import { useInfiniteScroll } from "../../shared/hooks/useInfiniteScroll";
+import type { LibraryMarker } from "../../shared/types/library.type";
 import { to } from "../../shared/utils/errors/to";
 
 interface LibrariesLoaderData {
@@ -39,6 +40,7 @@ export async function librariesListLoader({
   const cursor = url.searchParams.get("cursor");
   const limit = url.searchParams.get("limit");
   const search = url.searchParams.get("search")?.trim() || undefined;
+
   const maxPagePriceParam = url.searchParams.get("maxPagePrice");
 
   const [listErr, listRes] = await to(
@@ -60,7 +62,7 @@ export async function librariesListLoader({
       maxLng: 180,
     }),
   );
-
+   
   return {
     libraries: listRes.data,
     pageInfo: listRes.pageInfo,
@@ -90,10 +92,10 @@ export function LibrariesListPage() {
       extractPage,
       getKey,
     });
-
+  
   const handleSelectOnMap = useCallback(
-    (libraryId: number) => {
-      navigate(`/user/libraries/${libraryId}`);
+    (library: LibraryMarker) => {
+      navigate(`/user/libraries/${library.id}`);
     },
     [navigate],
   );

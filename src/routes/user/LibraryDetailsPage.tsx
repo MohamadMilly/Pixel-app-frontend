@@ -4,7 +4,7 @@ import {
   type ActionFunctionArgs,
   type LoaderFunctionArgs,
 } from "react-router";
-import { ArrowRight, Library as LibraryIcon } from "lucide-react";
+import { ArrowRight, ExternalLink, Library as LibraryIcon } from "lucide-react";
 import {
   librariesApi,
   type LibraryPublicView,
@@ -132,11 +132,27 @@ export function LibraryDetailsPage() {
           </div>
         </dl>
 
-        <LibrariesMap
-          libraries={[library]}
-          selectedId={library.id}
-          handleSelect={() => undefined}
-        />
+        <section aria-label="موقع المكتبة على الخريطة" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Heading level={2} className="text-lg">
+              الموقع على الخريطة
+            </Heading>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${library.latitude},${library.longitude}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-secondary px-3.5 py-2 text-sm font-medium text-accent transition-colors hover:border-accent/40 hover:bg-neutral-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              <ExternalLink size={16} aria-hidden="true" />
+              فتح الموقع في خرائط جوجل
+            </a>
+          </div>
+          <LibrariesMap
+            libraries={[library]}
+            selectedId={library.id}
+            handleSelect={() => undefined}
+          />
+        </section>
 
         <RatingControl
           intent="rateLibrary"

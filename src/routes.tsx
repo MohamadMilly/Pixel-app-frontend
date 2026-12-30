@@ -56,6 +56,7 @@ import {
   libraryDetailsAction,
   libraryDetailsLoader,
 } from "./routes/user/LibraryDetailsPage";
+import { librariesMapLoader } from "./routes/user/librariesMapResource";
 import {
   PlaceOrderPage,
   placeOrderAction,
@@ -303,6 +304,10 @@ const routes: RouteObject[] = [
             path: "libraries",
             element: <LibrariesListPage />,
             loader: librariesListLoader,
+          },
+          {
+            path: "libraries/map",
+            loader: librariesMapLoader,
           },
           {
             path: "libraries/:libraryId",

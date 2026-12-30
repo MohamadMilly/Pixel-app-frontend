@@ -107,7 +107,15 @@ export function useInfiniteScroll<T, TLoaderData = InfinitePageData<T>>({
 
     const limitValue =
       Number(searchParams.get("limit")) || pageInfo.limit || defaultLimit;
-    const nextParams = new URLSearchParams(searchParams);
+    const nextParams = new URLSearchParams(
+      typeof window !== "undefined" ? window.location.search : undefined,
+    );
+    for (const key of new Set(searchParams.keys())) {
+      nextParams.delete(key);
+    }
+    for (const [key, value] of searchParams.entries()) {
+      nextParams.append(key, value);
+    }
     nextParams.set("cursor", String(pageInfo.nextCursor));
     nextParams.set("limit", String(limitValue));
 

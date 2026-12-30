@@ -34,7 +34,7 @@ export async function userOrdersLoader({
   const cursor = url.searchParams.get("cursor");
   const limit = url.searchParams.get("limit");
   const status = url.searchParams.get("status") as OrderStatus | null;
-
+  
   const [error, response] = await to(
     ordersApi.list({
       cursor: cursor ? Number(cursor) : undefined,

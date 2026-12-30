@@ -18,3 +18,14 @@ export type Library = {
   ratingCount?: number;
   price?: LibraryBookPrice;
 };
+
+export type LibraryMarker = {
+  id: number;
+  title: string;
+  latitude: number;
+  longitude: number;
+  location?: string;
+  pagePrice?: number;
+  extraFees?: number;
+  price?: LibraryBookPrice;
+};

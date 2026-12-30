@@ -6,7 +6,7 @@ import { SelectLibraryItem } from "./SelectLibraryItem";
 type SelectLibraryListProps = {
   libraries: Library[];
   selectedLibraryId: number | null;
-  handleSelect: (libraryId: number) => void;
+  handleSelect: (library: Library) => void;
   book: Book;
 };
 

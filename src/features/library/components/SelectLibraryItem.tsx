@@ -12,7 +12,7 @@ type SelectLibraryItemProps = {
   book: Book;
   library: Library;
   isSelected: boolean;
-  handleSelect: (libraryId: number) => void;
+  handleSelect: (library: Library) => void;
 };
 
 export const SelectLibraryItem = memo(function SelectLibraryItem({
@@ -29,24 +29,17 @@ export const SelectLibraryItem = memo(function SelectLibraryItem({
   return (
     <LibraryListItem library={library}>
       <Button
+        type="button"
         aria-pressed={isSelected}
         className={
           isSelected
             ? "min-w-28"
             : "min-w-28 border border-secondary bg-background text-foreground hover:bg-secondary/50"
         }
-        onClick={() => handleSelect(library.id)}
+        onClick={() => handleSelect(library)}
       >
         {isSelected ? "تم اختياره" : "اختيار"}
       </Button>
-      <input
-        name="libraryId"
-        value={library.id}
-        checked={isSelected}
-        type="radio"
-        hidden
-        readOnly
-      />
       <Collapsible
         className="w-full sm:min-w-72"
         contentClassName="space-y-3"

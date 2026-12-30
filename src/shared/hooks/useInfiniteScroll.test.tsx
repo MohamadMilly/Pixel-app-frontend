@@ -129,4 +129,71 @@ describe("useInfiniteScroll", () => {
     expect(requestedUrls[1]).toContain("limit=2");
     expect(window.location.search).toContain("cursor=2");
   });
+
+  it("preserves unrelated query parameters already present in window.location.search", async () => {
+    let observerCb: IntersectionObserverCallback | null = null;
+    class TestIntersectionObserver {
+      constructor(cb: IntersectionObserverCallback) {
+        observerCb = cb;
+      }
+      observe = vi.fn();
+      disconnect = vi.fn();
+      unobserve = vi.fn();
+      takeRecords = vi.fn(() => []);
+      root = null;
+      rootMargin = "";
+      scrollMargin = "";
+      thresholds = [];
+    }
+    vi.stubGlobal("IntersectionObserver", TestIntersectionObserver);
+
+    window.history.replaceState(null, "", "/bookslist?minLat=33.4&maxLat=33.6");
+
+    const router = createMemoryRouter(
+      [
+        {
+          path: "/bookslist",
+          loader: ({ request }: LoaderFunctionArgs): LoaderData => {
+            const url = new URL(request.url);
+            const cursor = url.searchParams.get("cursor");
+            if (!cursor) {
+              return {
+                items: [{ id: 1, title: "Book 1" }],
+                pageInfo: { limit: 1, hasNextPage: true, nextCursor: 1 },
+              };
+            }
+            return {
+              items: [{ id: 2, title: "Book 2" }],
+              pageInfo: { limit: 1, hasNextPage: false, nextCursor: null },
+            };
+          },
+          element: <InfiniteListHarness />,
+        },
+      ],
+      { initialEntries: ["/bookslist?search=math"] },
+    );
+
+    render(<RouterProvider router={router} />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Book 1")).toBeInTheDocument();
+    });
+
+    act(() => {
+      observerCb?.(
+        [{ isIntersecting: true } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText("Book 2")).toBeInTheDocument();
+    });
+
+    expect(window.location.search).toContain("minLat=33.4");
+    expect(window.location.search).toContain("maxLat=33.6");
+    expect(window.location.search).toContain("search=math");
+    expect(window.location.search).toContain("cursor=1");
+    window.history.replaceState(null, "", "/");
+  });
 });

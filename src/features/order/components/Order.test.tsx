@@ -87,6 +87,19 @@ describe("Order feature components", () => {
     await waitFor(() => {
       expect(submitted).toEqual([{ intent: "cancel", orderId: "1" }]);
     });
+
+    // Clicking "تأكيد الاستلام" opens confirmation dialog before submitting receive intent
+    fireEvent.click(screen.getByRole("button", { name: "تأكيد الاستلام" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(submitted).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "نعم، تم الاستلام" }));
+    await waitFor(() => {
+      expect(submitted).toEqual([
+        { intent: "cancel", orderId: "1" },
+        { intent: "receive", orderId: "3" },
+      ]);
+    });
   });
 
   it("respects canCancel=false, canReceive=false, and custom detailBasePath for library/admin views", async () => {

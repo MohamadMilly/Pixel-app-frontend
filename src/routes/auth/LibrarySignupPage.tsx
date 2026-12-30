@@ -1,5 +1,8 @@
+import { useEffect, useRef } from "react";
+import type { Map as LeafletMap } from "leaflet";
 import { useForm } from "react-hook-form";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
+import { LocateFixed } from "lucide-react";
 import {
   redirect,
   useActionData,
@@ -48,14 +51,34 @@ function CoordinatePicker({
   lng: number;
   onPick: (lat: number, lng: number) => void;
 }) {
-  useMapEvents({
+  const hasLocatedRef = useRef(false);
+
+  const map = useMapEvents({
     click(event) {
       onPick(
         Number(event.latlng.lat.toFixed(6)),
         Number(event.latlng.lng.toFixed(6)),
       );
     },
+    locationfound(event) {
+      onPick(
+        Number(event.latlng.lat.toFixed(6)),
+        Number(event.latlng.lng.toFixed(6)),
+      );
+      map.flyTo(event.latlng, map.getZoom());
+    },
+    locationerror() {
+      // Keep default/manual coordinates when geolocation is unavailable or denied
+    },
   });
+
+  useEffect(() => {
+    if (!hasLocatedRef.current) {
+      hasLocatedRef.current = true;
+      map.locate();
+    }
+  }, [map]);
+
   return <Marker position={[lat, lng]} />;
 }
 
@@ -114,6 +137,7 @@ export function LibrarySignupPage() {
   const actionData = useActionData<{ error?: string } | undefined>();
   const navigation = useNavigation();
   const isSubmitting = navigation.state === "submitting";
+  const mapRef = useRef<LeafletMap | null>(null);
 
   const lat = Number(watch("latitude")) || 33.5138;
   const lng = Number(watch("longitude")) || 36.2765;
@@ -264,11 +288,22 @@ export function LibrarySignupPage() {
         </div>
 
         <div className="space-y-2">
-          <span className="block text-sm font-medium">
-            تحديد موقع المكتبة على الخريطة (انقر لاختيار الموقع)
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="block text-sm font-medium">
+              تحديد موقع المكتبة على الخريطة (انقر لاختيار الموقع)
+            </span>
+            <Button
+              type="button"
+              onClick={() => mapRef.current?.locate()}
+              className="gap-1.5 border border-slate-200/90 bg-background px-3 py-1.5 text-xs text-foreground hover:bg-neutral-surface"
+            >
+              <LocateFixed size={14} aria-hidden="true" />
+              الانتقال إلى موقعي
+            </Button>
+          </div>
           <div className="h-52 w-full overflow-hidden rounded-xl border border-slate-200/90">
             <MapContainer
+              ref={mapRef}
               center={[lat, lng]}
               zoom={13}
               className="h-full w-full"
