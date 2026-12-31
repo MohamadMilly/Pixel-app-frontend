@@ -110,7 +110,7 @@ export const LibrariesMap = memo(function LibrariesMap({
   onBoundsChange,
 }: LibrariesMapProps) {
   const mapRef = useRef<LeafletMap | null>(null);
-
+  
   const center: LatLngTuple =
     initialPosition ??
     (libraries.length > 0

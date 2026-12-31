@@ -100,7 +100,7 @@ describe("Library feature components", () => {
     expect(screen.getByText("الإجمالي")).toBeInTheDocument();
   });
 
-  it("renders SelectLibraryList and triggers handleSelect", () => {
+  it("renders SelectLibraryList with location and Google Maps link and triggers handleSelect", () => {
     const handleSelect = vi.fn();
     render(
       <SelectLibraryList
@@ -109,6 +109,12 @@ describe("Library feature components", () => {
         selectedLibraryId={null}
         handleSelect={handleSelect}
       />,
+    );
+
+    expect(screen.getByText("دمشق")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "خرائط جوجل" })).toHaveAttribute(
+      "href",
+      "https://www.google.com/maps/search/?api=1&query=33.51,36.27",
     );
 
     fireEvent.click(screen.getByRole("button", { name: "اختيار" }));

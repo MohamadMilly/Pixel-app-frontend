@@ -32,7 +32,7 @@ export function useInfiniteScroll<T, TLoaderData = InfinitePageData<T>>({
     clone.delete("limit");
     return `${location.pathname}?${clone.toString()}`;
   })();
-
+  
   const [state, setState] = useState<{
     filterKey: string;
     lastFetcherData: TLoaderData | undefined;
@@ -76,6 +76,7 @@ export function useInfiniteScroll<T, TLoaderData = InfinitePageData<T>>({
     state.filterKey === filterKey
       ? [...initialItems, ...state.appended]
       : initialItems;
+
   const pageInfo =
     state.filterKey === filterKey && state.pageInfo
       ? state.pageInfo
@@ -149,6 +150,7 @@ export function useInfiniteScroll<T, TLoaderData = InfinitePageData<T>>({
         observerRef.current.disconnect();
         observerRef.current = null;
       }
+      
       if (!node || typeof IntersectionObserver === "undefined") return;
 
       const observer = new IntersectionObserver(handleIntersect, {

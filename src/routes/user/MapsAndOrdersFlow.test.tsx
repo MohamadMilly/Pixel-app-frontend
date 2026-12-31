@@ -261,5 +261,10 @@ describe("Maps, auto-location, and PlaceOrderPage flow", () => {
       screen.getByRole("button", { name: "الانتقال إلى موقعي" }),
     );
     expect(mockLocate).toHaveBeenCalledTimes(2);
+
+    // Selecting from the list displays the library title and location in the summary
+    const listChooseButtons = screen.getAllByRole("button", { name: "اختيار" });
+    fireEvent.click(listChooseButtons[listChooseButtons.length - 1]);
+    expect(screen.getByText(/— دمشق/)).toBeInTheDocument();
   });
 });

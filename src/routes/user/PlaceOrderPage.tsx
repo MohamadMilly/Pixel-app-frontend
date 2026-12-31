@@ -35,7 +35,7 @@ import type { LibraryMarker } from "../../shared/types/library.type";
 import { to } from "../../shared/utils/errors/to";
 import type { LibrariesMapLoaderData } from "./librariesMapResource";
 
-const MAP_BOUNDS_DEBOUNCE_MS = 350;
+const MAP_BOUNDS_DEBOUNCE_MS = 500;
 
 interface PlaceOrderLoaderData {
   book: BookPublicView;
@@ -329,6 +329,9 @@ export function PlaceOrderPage() {
             <Text className="text-sm font-medium text-foreground">
               المكتبة المختارة:{" "}
               <span className="text-accent">{selectedLibrary.title}</span>
+              {selectedLibrary.location && (
+                <span className="text-muted"> — {selectedLibrary.location}</span>
+              )}
             </Text>
           )}
 

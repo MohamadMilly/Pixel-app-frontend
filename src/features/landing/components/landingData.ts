@@ -61,7 +61,7 @@ export interface LandingEngineer {
 }
 
 export const LANDING_LINKS = {
-  telegramAddList: "https://t.me/addlist/AEJ5Lyhbq79jNGFk",
+  telegramAddList: "https://t.me/addlist/_D493MSqCWA0NzA0",
   youtube: "https://www.youtube.com/@PIXEL-8LEG",
   instagram:
     "https://www.instagram.com/pixel_educational_team?igsh=MTRpZDY2eHBvbjZrNg==",
