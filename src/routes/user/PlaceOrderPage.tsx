@@ -1,9 +1,8 @@
-import { useCallback, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import {
   Form,
   redirect,
   useActionData,
-  useFetcher,
   useLoaderData,
   useNavigate,
   useSearchParams,
@@ -14,13 +13,15 @@ import { Info, Library as LibraryIcon, Search } from "lucide-react";
 import { booksApi, type BookPublicView } from "../../api/modules/books/booksApi";
 import {
   librariesApi,
-  type BoundingBox,
   type LibraryPublicView,
 } from "../../api/modules/libraries/librariesApi";
 import { ordersApi } from "../../api/modules/orders/ordersApi";
 import type { PageInfo } from "../../api/types/response.types";
-import { LibrariesMap } from "../../features/library/components/LibrariesMap";
-import { SelectLibraryList } from "../../features/library/components/SelectLibraryList";
+import {
+  LibrariesMapSection,
+  SelectLibraryList,
+  useLibrariesMap,
+} from "../../features/library";
 import { PageContainer } from "../../shared/components/layout/PageContainer";
 import { PageTitle } from "../../shared/components/layout/PageTitle";
 import { Button } from "../../shared/components/ui/Button";
@@ -28,14 +29,10 @@ import { Heading } from "../../shared/components/ui/Heading";
 import { Input } from "../../shared/components/ui/Input";
 import { Spinner } from "../../shared/components/ui/Spinner";
 import { Text } from "../../shared/components/ui/Text";
-import { useDebouncedCallback } from "../../shared/hooks/useDebounce";
 import { useInfiniteScroll } from "../../shared/hooks/useInfiniteScroll";
 import type { UnifiedError } from "../../shared/types/error.types";
 import type { LibraryMarker } from "../../shared/types/library.type";
 import { to } from "../../shared/utils/errors/to";
-import type { LibrariesMapLoaderData } from "./librariesMapResource";
-
-const MAP_BOUNDS_DEBOUNCE_MS = 500;
 
 interface PlaceOrderLoaderData {
   book: BookPublicView;
@@ -105,11 +102,18 @@ export function PlaceOrderPage() {
   const actionData = useActionData<{ error?: string } | undefined>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const mapFetcher = useFetcher<LibrariesMapLoaderData>();
 
   const [selectedLibrary, setSelectedLibrary] = useState<LibraryMarker | null>(
     null,
   );
+
+  const {
+    markers: mapMarkers,
+    isLoading: isMapLoading,
+    error: mapError,
+    truncated: mapTruncated,
+    onBoundsChange,
+  } = useLibrariesMap({ bookId: book.id });
 
   const extractPage = useCallback(
     (data: PlaceOrderLoaderData) => ({
@@ -137,27 +141,6 @@ export function PlaceOrderPage() {
     setSelectedLibrary(library);
   }, []);
 
-  const loadMapRoute = mapFetcher.load;
-
-  const loadMapForBounds = useCallback(
-    (bounds: BoundingBox) => {
-      const fetchParams = new URLSearchParams({
-        bookId: String(book.id),
-        minLat: String(bounds.minLat),
-        maxLat: String(bounds.maxLat),
-        minLng: String(bounds.minLng),
-        maxLng: String(bounds.maxLng),
-      });
-      loadMapRoute(`/user/libraries/map?${fetchParams.toString()}`);
-    },
-    [book.id, loadMapRoute],
-  );
-
-  const { debounced: debouncedBoundsChange } = useDebouncedCallback(
-    loadMapForBounds,
-    MAP_BOUNDS_DEBOUNCE_MS,
-  );
-
   const handleSearchSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
@@ -171,21 +154,12 @@ export function PlaceOrderPage() {
 
       if (maxPagePrice) next.set("maxPagePrice", maxPagePrice);
       else next.delete("maxPagePrice");
-      
+
       next.delete("cursor");
       setSearchParams(next);
     },
     [searchParams, setSearchParams],
   );
-
-  const mapMarkers = useMemo(
-    () => mapFetcher.data?.mapData?.markers ?? [],
-    [mapFetcher.data],
-  );
-
-  const mapTruncated = mapFetcher.data?.mapData?.truncated ?? false;
-  const mapError = mapFetcher.data?.error;
-  const isMapLoading = mapFetcher.state !== "idle";
 
   const hasSearchFilter = Boolean(
     searchParams.get("search") || searchParams.get("maxPagePrice"),
@@ -226,37 +200,15 @@ export function PlaceOrderPage() {
         </div>
       )}
 
-      <section aria-label="مواقع المكتبات" className="mb-8 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Heading level={2} className="text-lg">
-            الخريطة التفاعلية للمكتبات
-          </Heading>
-          {isMapLoading && <Spinner label="جارٍ تحديث الخريطة..." />}
-        </div>
-
-        <LibrariesMap
-          handleSelect={handleSelect}
-          selectedId={selectedLibrary?.id ?? null}
-          libraries={mapMarkers}
-          autoLocate={true}
-          showLocateButton={true}
-          onBoundsChange={debouncedBoundsChange}
-        />
-
-        {mapError && (
-          <div
-            role="alert"
-            className="rounded-xl border border-danger bg-danger-surface p-3 text-sm text-danger"
-          >
-            {mapError}
-          </div>
-        )}
-        {mapTruncated && (
-          <Text className="text-xs text-muted">
-            يتم عرض جزء من المكتبات في هذا النطاق، قرّب الخريطة لعرض المزيد.
-          </Text>
-        )}
-      </section>
+      <LibrariesMapSection
+        markers={mapMarkers}
+        isLoading={isMapLoading}
+        error={mapError}
+        truncated={mapTruncated}
+        selectedId={selectedLibrary?.id ?? null}
+        handleSelect={handleSelect}
+        onBoundsChange={onBoundsChange}
+      />
 
       <section aria-label="المكتبات المتاحة" className="space-y-5">
         <div className="space-y-3">
@@ -270,14 +222,12 @@ export function PlaceOrderPage() {
             className="grid gap-3 rounded-2xl border border-slate-200/90 bg-secondary p-3.5 shadow-xs sm:grid-cols-[1fr_200px_auto] sm:p-4"
           >
             <Input
-             
               name="search"
               defaultValue={searchParams.get("search") ?? ""}
               placeholder="ابحث باسم المكتبة أو الموقع..."
               aria-label="بحث عن مكتبة"
             />
             <Input
-             
               name="maxPagePrice"
               type="number"
               min={0}

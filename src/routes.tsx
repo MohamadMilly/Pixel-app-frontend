@@ -56,7 +56,7 @@ import {
   libraryDetailsAction,
   libraryDetailsLoader,
 } from "./routes/user/LibraryDetailsPage";
-import { librariesMapLoader } from "./routes/user/librariesMapResource";
+import { librariesMapLoader } from "./features/library";
 import {
   PlaceOrderPage,
   placeOrderAction,

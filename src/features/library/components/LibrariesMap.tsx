@@ -14,20 +14,18 @@ import type { LibraryMarker } from "../../../shared/types/library.type";
 import { Button } from "../../../shared/components/ui/Button";
 import { PriceDisplay } from "../../../shared/components/ui/PriceDisplay";
 import { LibraryBookPriceDetails } from "./LibraryBookPriceDetails";
+import { clampCoord } from "../../../shared/utils/clampCoords";
 
 type LibrariesMapProps = {
   libraries: LibraryMarker[];
   initialPosition?: LatLngTuple;
   handleSelect: (library: LibraryMarker) => void;
   selectedId: number | null;
+  selectLabel?: string;
   autoLocate?: boolean;
   showLocateButton?: boolean;
   onBoundsChange?: (bounds: BoundingBox) => void;
 };
-
-function clampCoord(value: number, min: number, max: number): number {
-  return Number(Math.min(max, Math.max(min, value)).toFixed(6));
-}
 
 function MapBehaviorController({
   autoLocate,
@@ -105,6 +103,7 @@ export const LibrariesMap = memo(function LibrariesMap({
   libraries,
   handleSelect,
   selectedId,
+  selectLabel = "اختيار",
   autoLocate = false,
   showLocateButton = false,
   onBoundsChange,
@@ -214,7 +213,7 @@ export const LibrariesMap = memo(function LibrariesMap({
                       }
                       onClick={() => handleSelect(library)}
                     >
-                      {isSelected ? "تم الاختيار" : "اختيار"}
+                      {isSelected ? "تم الاختيار" : selectLabel}
                     </Button>
                   </div>
                 </Popup>

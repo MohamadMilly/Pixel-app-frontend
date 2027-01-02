@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { forwardRef, useImperativeHandle, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import type { Book } from "../../../shared/types/book.type";
@@ -139,6 +139,21 @@ describe("Library feature components", () => {
     expect(handleSelect).toHaveBeenCalledWith(sampleMarkers[0]);
   });
 
+  it("uses custom selectLabel when library is not selected", () => {
+    render(
+      <LibrariesMap
+        libraries={sampleMarkers}
+        selectedId={null}
+        selectLabel="عرض التفاصيل"
+        handleSelect={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "عرض التفاصيل" }),
+    ).toBeInTheDocument();
+  });
+
   it("triggers map.locate on mount when autoLocate=true, flies on locationfound, and emits bounds", () => {
     const onBoundsChange = vi.fn();
     render(
@@ -166,10 +181,14 @@ describe("Library feature components", () => {
     expect(mockLocate).toHaveBeenCalledTimes(2);
 
     const foundLatLng = { lat: 33.52, lng: 36.28 };
-    registeredEvents.locationfound?.({ latlng: foundLatLng });
+    act(() => {
+      registeredEvents.locationfound?.({ latlng: foundLatLng });
+    });
     expect(mockFlyTo).toHaveBeenCalledWith(foundLatLng, 13);
 
-    registeredEvents.moveend?.();
+    act(() => {
+      registeredEvents.moveend?.();
+    });
     expect(onBoundsChange).toHaveBeenCalledTimes(2);
   });
 });

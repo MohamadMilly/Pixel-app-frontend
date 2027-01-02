@@ -3,9 +3,9 @@ import {
   librariesApi,
   type BoundingBox,
   type LibraryMapResponse,
-} from "../../api/modules/libraries/librariesApi";
-import type { UnifiedError } from "../../shared/types/error.types";
-import { to } from "../../shared/utils/errors/to";
+} from "../../../api/modules/libraries/librariesApi";
+import type { UnifiedError } from "../../../shared/types/error.types";
+import { to } from "../../../shared/utils/errors/to";
 
 export interface LibrariesMapLoaderData {
   mapData?: LibraryMapResponse;

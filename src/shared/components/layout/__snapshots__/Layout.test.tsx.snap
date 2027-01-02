@@ -58,7 +58,7 @@ exports[`Layout components > renders LoadingPage matching snapshot 1`] = `
 
 exports[`Layout components > renders PageContainer and PageTitle matching snapshot 1`] = `
 <main
-  class="mx-auto w-full flex-1 px-4 py-6 sm:px-8 sm:py-10"
+  class="mx-auto w-full flex-1 px-3 py-4 sm:px-8 sm:py-10"
   dir="rtl"
 >
   <div

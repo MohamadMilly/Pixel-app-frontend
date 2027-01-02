@@ -5,9 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { booksApi } from "../../api/modules/books/booksApi";
 import { librariesApi } from "../../api/modules/libraries/librariesApi";
 import { ratingsApi } from "../../api/modules/ratings/ratingsApi";
+import { librariesMapLoader } from "../../features/library";
 import { LibrarySignupPage } from "../auth/LibrarySignupPage";
+import { LibrariesListPage, librariesListLoader } from "./LibrariesListPage";
 import { LibraryDetailsPage, libraryDetailsLoader } from "./LibraryDetailsPage";
-import { librariesMapLoader } from "./librariesMapResource";
 import { PlaceOrderPage, placeOrderLoader } from "./PlaceOrderPage";
 
 const mockLocate = vi.fn();
@@ -216,12 +217,14 @@ describe("Maps, auto-location, and PlaceOrderPage flow", () => {
     await waitFor(() => {
       expect(screen.getByText("مكتبة القائمة")).toBeInTheDocument();
     });
-
+   
     // Independent note is shown, and autoLocate triggers on mount when URL has no bounds
     expect(
       screen.getByText(/يمكنك العثور على المكتبات عبر استكشاف الخريطة/),
     ).toBeInTheDocument();
-    expect(mockLocate).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(mockLocate).toHaveBeenCalledTimes(1);
+    });
     expect(listSpy).toHaveBeenCalledWith(
       expect.objectContaining({ bookId: 1, limit: 20 }),
     );
@@ -229,13 +232,13 @@ describe("Maps, auto-location, and PlaceOrderPage flow", () => {
     // Map scroll/move debounces getMap requests
     act(() => {
       registeredEvents.moveend?.();
-      vi.advanceTimersByTime(200);
+      vi.advanceTimersByTime(250);
       registeredEvents.moveend?.();
     });
     expect(mapSpy).not.toHaveBeenCalled();
 
     await act(async () => {
-      vi.advanceTimersByTime(400);
+      vi.advanceTimersByTime(550);
     });
 
     await waitFor(() => {
@@ -266,5 +269,98 @@ describe("Maps, auto-location, and PlaceOrderPage flow", () => {
     const listChooseButtons = screen.getAllByRole("button", { name: "اختيار" });
     fireEvent.click(listChooseButtons[listChooseButtons.length - 1]);
     expect(screen.getByText(/— دمشق/)).toBeInTheDocument();
+  });
+
+  it("LibrariesListPage dynamically updates map on scroll via useLibrariesMap even when list is empty", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+
+    const listSpy = vi.spyOn(librariesApi, "list").mockResolvedValue({
+      success: true,
+      data: [],
+      pageInfo: { limit: 20, hasNextPage: false, nextCursor: null },
+    });
+    const mapSpy = vi.spyOn(librariesApi, "getMap").mockResolvedValue({
+      success: true,
+      data: {
+        markers: [
+          {
+            id: 55,
+            title: "مكتبة الحرية",
+            latitude: 33.52,
+            longitude: 36.28,
+          },
+        ],
+        count: 1,
+        truncated: false,
+        boundingBoxClamped: false,
+        effectiveBoundingBox: {
+          minLat: 33.4,
+          maxLat: 33.6,
+          minLng: 36.1,
+          maxLng: 36.4,
+        },
+      },
+    });
+
+    const router = createMemoryRouter(
+      [
+        {
+          path: "/user/libraries",
+          loader: librariesListLoader,
+          element: <LibrariesListPage />,
+        },
+        {
+          path: "/user/libraries/map",
+          loader: librariesMapLoader,
+        },
+        {
+          path: "/user/libraries/:libraryId",
+          element: <div>صفحة تفاصيل المكتبة</div>,
+        },
+      ],
+      { initialEntries: ["/user/libraries"] },
+    );
+
+    render(<RouterProvider router={router} />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText("لا توجد مكتبات مطابقة حالياً."),
+      ).toBeInTheDocument();
+    });
+
+    // Loader does not call getMap; map remains mounted and auto-locates
+    expect(listSpy).toHaveBeenCalledTimes(1);
+    expect(mapSpy).not.toHaveBeenCalled();
+    expect(screen.getByTestId("leaflet-map")).toBeInTheDocument();
+    expect(
+      screen.getByText(/يمكنك العثور على المكتبات عبر استكشاف الخريطة/),
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(mockLocate).toHaveBeenCalledTimes(1);
+    });
+
+    act(() => {
+      registeredEvents.moveend?.();
+    });
+
+    await act(async () => {
+      vi.advanceTimersByTime(550);
+    });
+
+    await waitFor(() => {
+      expect(mapSpy).toHaveBeenCalledWith({
+        minLat: 33.4,
+        maxLat: 33.6,
+        minLng: 36.1,
+        maxLng: 36.4,
+      });
+      expect(screen.getByText("مكتبة الحرية")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "عرض التفاصيل" }));
+    await waitFor(() => {
+      expect(screen.getByText("صفحة تفاصيل المكتبة")).toBeInTheDocument();
+    });
   });
 });

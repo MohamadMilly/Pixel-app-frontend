@@ -6,15 +6,17 @@ import {
   useSearchParams,
   type LoaderFunctionArgs,
 } from "react-router";
-import { Library as LibraryIcon, Search } from "lucide-react";
+import { Info, Library as LibraryIcon, Search } from "lucide-react";
 import {
   librariesApi,
-  type LibraryMapMarker,
   type LibraryPublicView,
 } from "../../api/modules/libraries/librariesApi";
 import type { PageInfo } from "../../api/types/response.types";
-import { LibrariesMap } from "../../features/library/components/LibrariesMap";
-import { LibraryListItem } from "../../features/library/components/LibraryListItem";
+import {
+  LibrariesMapSection,
+  LibraryListItem,
+  useLibrariesMap,
+} from "../../features/library";
 import { PageContainer } from "../../shared/components/layout/PageContainer";
 import { PageTitle } from "../../shared/components/layout/PageTitle";
 import { Button } from "../../shared/components/ui/Button";
@@ -30,7 +32,6 @@ import { to } from "../../shared/utils/errors/to";
 interface LibrariesLoaderData {
   libraries: LibraryPublicView[];
   pageInfo: PageInfo<number>;
-  mapMarkers: LibraryMapMarker[];
 }
 
 export async function librariesListLoader({
@@ -40,7 +41,6 @@ export async function librariesListLoader({
   const cursor = url.searchParams.get("cursor");
   const limit = url.searchParams.get("limit");
   const search = url.searchParams.get("search")?.trim() || undefined;
-
   const maxPagePriceParam = url.searchParams.get("maxPagePrice");
 
   const [listErr, listRes] = await to(
@@ -54,19 +54,9 @@ export async function librariesListLoader({
 
   if (listErr || !listRes) throw listErr;
 
-  const [mapErr, mapRes] = await to(
-    librariesApi.getMap({
-      minLat: -90,
-      maxLat: 90,
-      minLng: -180,
-      maxLng: 180,
-    }),
-  );
-   
   return {
     libraries: listRes.data,
     pageInfo: listRes.pageInfo,
-    mapMarkers: !mapErr && mapRes ? mapRes.data.markers : [],
   };
 }
 
@@ -75,6 +65,14 @@ export function LibrariesListPage() {
     useLoaderData<LibrariesLoaderData>();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+
+  const {
+    markers: mapMarkers,
+    isLoading: isMapLoading,
+    error: mapError,
+    truncated: mapTruncated,
+    onBoundsChange,
+  } = useLibrariesMap();
 
   const extractPage = useCallback(
     (data: LibrariesLoaderData) => ({
@@ -92,7 +90,7 @@ export function LibrariesListPage() {
       extractPage,
       getKey,
     });
-  
+
   const handleSelectOnMap = useCallback(
     (library: LibraryMarker) => {
       navigate(`/user/libraries/${library.id}`);
@@ -102,7 +100,7 @@ export function LibrariesListPage() {
 
   return (
     <PageContainer>
-      <header className="mb-8 space-y-4">
+      <header className="mb-6 space-y-4">
         <div>
           <PageTitle Icon={LibraryIcon} title="المكتبات المعتمدة" />
           <Text>
@@ -134,15 +132,32 @@ export function LibrariesListPage() {
         </Form>
       </header>
 
-      {libraries.length > 0 && (
-        <section aria-label="خريطة المكتبات" className="mb-8">
-          <LibrariesMap
-            libraries={libraries}
-            selectedId={null}
-            handleSelect={handleSelectOnMap}
-          />
-        </section>
-      )}
+      <div
+        role="note"
+        className="mb-6 flex items-start gap-2.5 rounded-2xl border border-slate-200/90 bg-secondary px-4 py-3 text-sm text-muted"
+      >
+        <Info
+          size={18}
+          aria-hidden="true"
+          className="mt-0.5 shrink-0 text-accent"
+        />
+        <p>
+          يمكنك العثور على المكتبات عبر استكشاف الخريطة أو البحث والتصفية في
+          القائمة أدناه بشكل مستقل.
+        </p>
+      </div>
+
+      <LibrariesMapSection
+        ariaLabel="خريطة المكتبات"
+        markers={mapMarkers}
+        isLoading={isMapLoading}
+        error={mapError}
+        truncated={mapTruncated}
+        selectedId={null}
+        handleSelect={handleSelectOnMap}
+        selectLabel="عرض التفاصيل"
+        onBoundsChange={onBoundsChange}
+      />
 
       {libraries.length > 0 ? (
         <>
